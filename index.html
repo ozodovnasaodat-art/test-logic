@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic Test FIX</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#141e30,#243b55);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.app{
+width:95%;
+max-width:420px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+header{
+background:#ff9800;
+color:white;
+text-align:center;
+padding:15px;
+font-weight:bold;
+}
+
+.screen{padding:20px;}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.start{background:#28a745;color:white;}
+.finish{background:#e53935;color:white;}
+
+.option{
+background:#f1f1f1;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+cursor:pointer;
+}
+
+.option:hover{background:#dbeafe;}
+
+#quiz{display:none;}
+#result{display:none;text-align:center;}
+
+.score{
+font-size:42px;
+color:#ff9800;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>🧠 Logic Test (FIX VERSION)</header>
+
+<div class="screen" id="menu">
+<h2>Логический тест</h2>
+<p>8 вопросов без багов</p>
+<button class="start" onclick="start()">Начать</button>
+</div>
+
+<div class="screen" id="quiz"></div>
+
+<div class="screen" id="result">
+<h2>Результат</h2>
+<div class="score" id="score">0</div>
+<p id="text"></p>
+<button class="start" onclick="location.reload()">Заново</button>
+</div>
+
+</div>
+
+<script>
+
+const q = [
+["2,4,8,16,?",["18","24","32","20"],2],
+["3 яблока ×2 = ?",["5","6","7","8"],1],
+["Понедельник +3 дня",["Вт","Ср","Чт","Пт"],2],
+["Лишнее: 2,4,6,9,8",["2","4","6","9"],3],
+["Квадрат углов",["3","4","5","6"],1],
+["1,1,2,3,5,?",["6","7","8","9"],2],
+["8²=?",["56","60","64","72"],2],
+["Все кошки имеют хвост",["да","нет","неизвестно","иногда"],0]
+];
+
+let i = 0;
+let score = 0;
+let userAnswers = [];
+
+function start(){
+document.getElementById("menu").style.display="none";
+document.getElementById("quiz").style.display="block";
+show();
+}
+
+function show(){
+
+if(i >= q.length){
+finish();
+return;
+}
+
+let html = <h3>${i+1}. ${q[i][0]}</h3>;
+
+for(let j=0;j<4;j++){
+html += <div class='option' onclick='answer(${j})'>
+${"ABCD"[j]}) ${q[i][1][j]}
+</div>;
+}
+
+document.getElementById("quiz").innerHTML = html;
+}
+
+function answer(n){
+
+userAnswers[i] = n;   // ✅ ВАЖНО: сохраняем
+
+if(n === q[i][2]){
+score++;
+}
+
+i++;
+show();
+}
+
+function finish(){
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").innerText = score;
+document.getElementById("text").innerText = "из " + q.length;
+}
+
+</script>
+
+</body>
+</html>
